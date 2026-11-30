@@ -1,5 +1,5 @@
-// Address of your back-end (change to your render.com URL when you deploy)
-const API_BASE = 'http://localhost:3000';
+
+const API_BASE = 'https://m01120503-after-school.onrender.com/';
 
 const { createApp } = Vue;
 
