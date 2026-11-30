@@ -67,6 +67,9 @@
                 <i :class="['fa', lesson.icon]" aria-hidden="true"></i> {{ lesson.topic }}
               </h2>
               <p class="mb-1">Location: {{ lesson.location }}</p>
+               <p class="mb-1" v-if="teacherNames(lesson)">
+                <i class="fa fa-user" aria-hidden="true"></i> {{ teacherNames(lesson) }}
+              </p>
               <p class="mb-1">Price: Rs {{ lesson.price }}</p>
               <p class="mb-0" :class="{ 'text-danger': remaining(lesson) === 0 }">
                 <span v-if="remaining(lesson) > 0">{{ remaining(lesson) }} space(s) left</span>

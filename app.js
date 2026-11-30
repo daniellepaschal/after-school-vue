@@ -1,5 +1,5 @@
 
-const API_BASE = 'https://m01120503-after-school.onrender.com/';
+const API_BASE = 'https://m01120503-after-school.onrender.com';
 
 const { createApp } = Vue;
 
@@ -151,6 +151,14 @@ createApp({
     imageUrl(lesson) {
       return API_BASE + '/' + lesson.image;
     },
+
+    teacherNames(lesson) {
+      return this.teachers
+        .filter(t => t.lessonIds.includes(lesson._id))
+        .map(t => t.firstName + ' ' + t.lastName)
+        .join(', ');
+    },
+
     cartCount(id) {
       return this.cart.filter(item => item === id).length;
     },
